@@ -1,0 +1,23 @@
+# Secrets and local environment
+.env
+.env.*
+!.env.example
+
+# Python environments and caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+
+# Generated runtime data, drafts, and reports (keep empty headers/fixtures tracked)
+data/*.csv
+data/*.pid
+data/*.log
+!data/manual_signals.csv
+outreach/*
+!outreach/.gitkeep
+reports/*
+!reports/.gitkeep

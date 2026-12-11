@@ -1,0 +1,7 @@
+email,expected
+sriraajj@gmail.com,valid
+rajesh@denialsdoctor.com,valid
+aria.agentworks@gmail.com,valid
+nonexistent-xq7z2@gmail.com,invalid
+nonexistent-xq7z2@denialsdoctor.com,invalid
+someone@this-domain-does-not-exist-xq7z2.invalid,invalid

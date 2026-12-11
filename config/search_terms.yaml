@@ -1,0 +1,317 @@
+role_terms:
+  - medical biller
+  - billing specialist
+  - denial specialist
+  - denial management
+  - accounts receivable specialist medical
+  - AR follow up
+  - revenue cycle
+  - insurance collections
+  - prior authorization specialist
+  - insurance verification
+  - payment posting
+  - billing and coding
+  - billing manager
+
+specialty_terms:
+  - OB/GYN
+  - obstetrics gynecology
+  - gynecology
+  - women's health
+  - internal medicine
+  - pain management
+  - interventional pain
+  - spine and pain
+
+specialty_buckets:
+  obgyn:
+    - OB/GYN
+    - OB-GYN
+    - OBGYN
+    - ob/gyn
+    - obstetric
+    - obstetrics
+    - obstetrics gynecology
+    - obstetrics and gynecology
+    - gynecology
+    - gynecologic
+    - women's health clinic
+    - womens health clinic
+  internal_medicine:
+    - internal medicine
+    - internist
+  pain_management:
+    - pain management
+    - interventional pain
+    - spine and pain
+
+denial_high_signal_role_keywords:
+  - denial
+  - accounts receivable
+  - ar follow
+  - a/r
+  - revenue cycle
+  - insurance collections
+  - collections
+
+pain_keywords:
+  - denial
+  - denied
+  - CO-197
+  - CO-16
+  - CO-50
+  - CO-97
+  - timely filing
+  - prior auth
+  - aging AR
+  - unpaid claims
+  - appeal
+  - underpaid
+  - clearinghouse rejection
+  - revenue cycle
+  - billing
+  - accounts receivable
+  - A/R
+  - collections
+  - insurance verification
+  - payment posting
+
+quote_boilerplate_denylist:
+  - benefits offered
+  - equal opportunity
+  - apply now
+  - learn more
+  - click here
+  - job type
+  - pay range
+
+reject_if_title_contains:
+  - nurse
+  - physician
+  - medical assistant
+  - sonographer
+  - physician assistant
+  - nurse practitioner
+  - front desk only
+  - technologist
+  - ultrasound
+  - rn
+  - lpn
+  - scribe
+  - phlebotomist
+  - surgical
+  - clinical
+
+staffing_agency_markers:
+  - staffing
+  - recruiting
+  - talent
+  - solutions group
+  - our client
+  - on behalf of
+  - recruiting firm
+  - careernation
+  - sheridan hr
+  - robert half
+  - insight global
+  - addison kenway
+  - next move healthcare
+
+hospital_system_markers:
+  - hospital
+  - health system
+  - medical center
+  - medical centre
+  - academic medical
+  - university medical
+  - school of medicine
+  - college of medicine
+  - va medical center
+  - veterans affairs
+
+post_resolve_health_systems:
+  org_markers:
+    - university
+    - health system
+    - medical center
+    - medical centre
+    - hospital
+    - children's
+    - childrens
+    - academic medical
+  named_systems:
+    - washu
+    - washington university
+    - northwestern medicine
+    - bjc
+    - saint luke
+    - st luke
+    - christus
+    - hca
+    - advocate aurora
+    - ut health
+    - uthealth
+    - ascension
+    - commonspirit
+    - kaiser
+    - mayo
+    - cleveland clinic
+    - intermountain
+    - providence
+    - sutter
+    - medstar
+    - wellspan
+    - ucla health
+    - baystate
+    - beth israel lahey
+    - roper st. francis
+    - sharp healthcare
+    - kaiser permanente
+    - keck medicine
+    - banner health
+    - ohiohealth
+    - methodist healthcare system
+    - texas health resources
+    - northern light health
+    - scripps health
+    - mainehealth
+    - duke health
+    - corewell health
+    - umass memorial
+    - jps health
+    - usa health
+    - texas health resources
+    - bon secours
+    - planned parenthood
+    - unitypoint
+    - rwjbarnabas
+    - mymichigan
+    - palomar health
+    - ochsner
+    - orlando health
+    - duly health
+    - evms
+    - faculty physicians
+    - pediatrix
+    - summit health
+    - citymd
+    - covenant health
+    - parkview
+    - baptist
+    - legent
+    - legent health
+    - vera whole health
+    - boomerang healthcare
+    - onpoint medical group
+    - greater baden
+    - county of riverside
+    - riverside university health system
+    - loudoun medical group
+    - privia health
+    - atrium health
+    - uc davis
+    - uc health
+    - uc irvine
+    - sanford health
+    - novant health
+    - penn medicine
+    - ou health
+    - samaritan health services
+    - mary washington healthcare
+    - community health network
+    - abbeville general
+    - the steadman clinic
+    - michigan orthopaedic surgeons
+    - optum
+    - united surgical partners
+    - uspi
+    - sca health
+    - peacehealth
+    - oswego health
+  taxonomy_markers:
+    - hospital
+    - general acute care
+    - academic
+    - critical access
+    - children's hospital
+    - psychiatric hospital
+
+mso_platforms:
+  - privia
+  - unified women's healthcare
+  - unified womens healthcare
+  - axia women's health
+  - axia womens health
+  - women's care
+  - womens care
+  - us anesthesia partners
+  - u.s. anesthesia partners
+  - national spine & pain centers
+  - national spine and pain centers
+
+billing_company_markers:
+  - billing service
+  - billing services
+  - billing company
+  - medical billing company
+  - rcm solutions
+  - revenue cycle solutions
+  - revenue cycle management company
+  - billing solutions
+  - billing partners
+  - healthcare billing
+  - physicians accounting
+  - ruralmed management
+  - gebbs
+  - healthcare coding & consulting
+  - healthcare coding and consulting
+  - coding & consulting services
+  - coding and consulting services
+  - xtensys
+
+billing_company_desc_markers:
+  - billing company
+  - medical billing company
+  - medical billing services
+  - provider of billing services
+  - medical billing outsourcing
+  - provider of revenue cycle management
+  - revenue cycle management (rcm) and risk adjustment services
+  - provider of health information management
+  - coding, auditing, and consulting services
+  - health information management (him) coding
+  - managed service provider
+
+reddit:
+  subreddits:
+    - medicalbilling
+    - CodingandBilling
+    - healthcare
+    - physicianassistant
+    - Residency
+    - medicine
+    - smallbusiness
+    - practicemanagement
+  search_terms:
+    - denial
+    - denied
+    - CO-197
+    - CO-16
+    - CO-50
+    - CO-97
+    - timely filing
+    - prior auth
+    - aging AR
+    - unpaid claims
+    - appeal
+    - underpaid
+    - clearinghouse rejection
+  buyer_reject_phrases:
+    - my bill
+    - my insurance
+    - I'm a patient
+    - my doctor
+    - student
+    - certification exam
+    - CPC exam
+    - job interview

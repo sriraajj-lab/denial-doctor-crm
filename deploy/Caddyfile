@@ -1,0 +1,34 @@
+# Automatic HTTPS (Let's Encrypt) reverse proxy ONLY for CRM subdomains.
+# Does NOT touch apex domains denialsdoctor.com or dharmasolutions.com.
+
+{
+	email {$ADMIN_EMAIL}
+}
+
+crm.denialsdoctor.com {
+	encode gzip zstd
+	header {
+		Strict-Transport-Security "max-age=31536000; includeSubDomains"
+		X-Frame-Options "DENY"
+		X-Content-Type-Options "nosniff"
+		Referrer-Policy "strict-origin-when-cross-origin"
+	}
+	reverse_proxy crm-denialsdoctor:8000 {
+		header_up X-Forwarded-Host {host}
+		header_up X-Forwarded-Proto {scheme}
+	}
+}
+
+crm.dharmasolutions.com {
+	encode gzip zstd
+	header {
+		Strict-Transport-Security "max-age=31536000; includeSubDomains"
+		X-Frame-Options "DENY"
+		X-Content-Type-Options "nosniff"
+		Referrer-Policy "strict-origin-when-cross-origin"
+	}
+	reverse_proxy crm-dharmasolutions:8000 {
+		header_up X-Forwarded-Host {host}
+		header_up X-Forwarded-Proto {scheme}
+	}
+}
