@@ -18,15 +18,15 @@ Optional IPv6 (`AAAA`) records may be added for `crm` pointing to `<VPS_PUBLIC_I
 
 ## 2. Production Hosting Architecture
 
-Defined in [docker-compose.yml](file:///c:/Users/sreer/Revenue/phase0/deploy/docker-compose.yml):
+Defined in [docker-compose.yml](../deploy/docker-compose.yml):
 
-1. **Two isolated application containers** sharing one hardened Docker image ([Dockerfile](file:///c:/Users/sreer/Revenue/phase0/deploy/Dockerfile)):
+1. **Two isolated application containers** sharing one hardened Docker image ([Dockerfile](../deploy/Dockerfile)):
    - `crm-denialsdoctor` pinned server-side with `FIXED_TENANT_ID=denialsdoctor`, `STRICT_HOST_ROUTING=true`, `FORCE_HTTPS_COOKIES=true`.
    - `crm-dharmasolutions` pinned server-side with `FIXED_TENANT_ID=dharmasolutions`, `STRICT_HOST_ROUTING=true`, `FORCE_HTTPS_COOKIES=true`.
    *(Alternative single-container host-routed mode for combined owner reporting across both profiles runs with `FIXED_TENANT_ID=` unset and `STRICT_HOST_ROUTING=true` on a shared PostgreSQL instance with strict row-level `tenant_id` separation.)*
 2. **Separate PostgreSQL 17 databases/volumes:** `crm-pg-denialsdoctor` and `crm-pg-dharmasolutions`.
 3. **Separate file storage & log volumes:** `/app/data/profiles/denialsdoctor` vs `/app/data/profiles/dharmasolutions`.
-4. **HTTPS-only reverse proxy:** [Caddyfile](file:///c:/Users/sreer/Revenue/phase0/deploy/Caddyfile) (or [nginx.conf.example](file:///c:/Users/sreer/Revenue/phase0/deploy/nginx.conf.example)).
+4. **HTTPS-only reverse proxy:** [Caddyfile](../deploy/Caddyfile) (or [nginx.conf.example](../deploy/nginx.conf.example)).
 
 ## 3. SSL Setup Instructions (Caddy Automatic HTTPS)
 
@@ -46,7 +46,7 @@ Defined in [docker-compose.yml](file:///c:/Users/sreer/Revenue/phase0/deploy/doc
 
 ## 4. Automated Daily Backups & Restore Test
 
-Schedule [backup_profiles.sh](file:///c:/Users/sreer/Revenue/phase0/deploy/backup_profiles.sh) via `crontab -e`:
+Schedule [backup_profiles.sh](../deploy/backup_profiles.sh) via `crontab -e`:
 ```cron
 30 2 * * * BACKUP_ROOT=/opt/crm-backups /opt/sales-crm/phase0/deploy/backup_profiles.sh >> /var/log/crm_backup.log 2>&1
 ```

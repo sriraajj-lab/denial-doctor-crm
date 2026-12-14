@@ -27,7 +27,9 @@ if (-not $keepaliveRunning) {
 $prevEap = $ErrorActionPreference
 $ErrorActionPreference = "Continue"
 wsl -d Ubuntu -u root -- bash -lc "if ! service docker status >/dev/null 2>&1; then service docker start; fi" 2>&1 | Out-Null
-wsl -d Ubuntu -- bash -lc "cd /mnt/c/Users/sreer/Revenue/phase0 && docker compose up -d postgres && if docker ps -a --format '{{.Names}}' | grep -qx reacher; then docker start reacher >/dev/null 2>&1 || true; fi" 2>&1 | Out-Null
+$Drive = $Phase0Root.Substring(0, 1).ToLower()
+$WslRoot = "/mnt/$Drive" + $Phase0Root.Substring(2).Replace('\', '/')
+wsl -d Ubuntu -- bash -lc "cd '$WslRoot' && docker compose up -d postgres && if docker ps -a --format '{{.Names}}' | grep -qx reacher; then docker start reacher >/dev/null 2>&1 || true; fi" 2>&1 | Out-Null
 $ErrorActionPreference = $prevEap
 
 # 3. Wait until PostgreSQL accepts connections on 127.0.0.1:5432

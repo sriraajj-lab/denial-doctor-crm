@@ -6,17 +6,17 @@ This guide explains how to check the system every day, work through tonight's US
 
 ## 1. Where everything lives on this computer
 
-The whole project lives in one folder:
+The whole project lives in one folder (referred to below as `<project-root>`):
 
-- **Main folder:** `C:\Users\sreer\Revenue\phase0`
+- **Main folder:** `<project-root>` (the folder containing this guide)
 - **Desktop launcher:** `DenialsDoctor Console` (on your Desktop)
 - **Web console address:** `http://localhost:3000`
-- **Settings file:** `C:\Users\sreer\Revenue\phase0\.env`
-- **Backup call sheet (Excel-readable):** `C:\Users\sreer\Revenue\phase0\outreach\call_sheet.csv`
-- **Backup call tracking log (Excel-readable):** `C:\Users\sreer\Revenue\phase0\data\outreach_log.csv`
-- **Ready-to-read call scripts (text backup):** `C:\Users\sreer\Revenue\phase0\outreach\drafts.md`
+- **Settings file:** `<project-root>\.env`
+- **Backup call sheet (Excel-readable):** `<project-root>\outreach\call_sheet.csv`
+- **Backup call tracking log (Excel-readable):** `<project-root>\data\outreach_log.csv`
+- **Ready-to-read call scripts (text backup):** `<project-root>\outreach\drafts.md`
 
-> **Tip:** You normally do not need to open spreadsheets by hand while calling. Every call outcome you click in the web console updates `C:\Users\sreer\Revenue\phase0\data\outreach_log.csv` automatically in the background.
+> **Tip:** You normally do not need to open spreadsheets by hand while calling. Every call outcome you click in the web console updates `<project-root>\data\outreach_log.csv` automatically in the background.
 
 ---
 
@@ -55,8 +55,8 @@ For quick help inside the screen at any time:
 - **Primary daily tool (recommended):** Open `http://localhost:3000` and click **Start calling** (or click **Call desk** in the top bar).
 - **Mobile-friendly view:** The same screen also stacks neatly on narrower phone or tablet windows if you prefer checking notes beside your phone.
 - **Printable/Excel backup only:**
-  - Read-only call queue and scripts: `C:\Users\sreer\Revenue\phase0\outreach\call_sheet.csv` and `C:\Users\sreer\Revenue\phase0\outreach\drafts.md`
-  - Call outcomes ledger: `C:\Users\sreer\Revenue\phase0\data\outreach_log.csv`
+  - Read-only call queue and scripts: `<project-root>\outreach\call_sheet.csv` and `<project-root>\outreach\drafts.md`
+  - Call outcomes ledger: `<project-root>\data\outreach_log.csv`
 
 ![DenialsDoctor Console Call desk on desktop](screenshots/calls-desktop.png)
 
@@ -104,13 +104,13 @@ Those live in your settings file (`.env`), explained next.
 
 ## 6. How to change a setting in `.env`
 
-1. Open File Explorer and go to `C:\Users\sreer\Revenue\phase0`.
+1. Open File Explorer and go to your `<project-root>` folder.
 2. Right-click `.env` -> **Open with** -> **Notepad**. (If `.env` looks hidden, turn on **View -> Show -> File name extensions / Hidden items** in File Explorer.)
 3. Find the line you want to adjust and change only the part after `=`:
 
    | Line in `.env` | What it controls | Safe values |
    | --- | --- | --- |
-   | `SENDER_NAME=` | Your name read inside call openers | Any text (e.g. `Rajesh Kantubhukta`) |
+   | `SENDER_NAME=` | Your name read inside call openers | Any text (e.g. `Your Name`) |
    | `POSTAL_ADDRESS=` | Business address shown on email footers | Your mailing address |
    | `SCHEDULER_ENABLED=` | Turns twice-daily automatic signal collection on or off | `true` or `false` |
    | `MORNING_DIGEST_ENABLED=` | Turns daily morning digest notifications on or off | `false` (quiet) or `true` |
